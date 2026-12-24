@@ -225,7 +225,7 @@ public class ThunderGui extends Screen {
         context.getMatrices().push();
         context.getMatrices().scale(0.85f, 0.85f, 1);
         context.getMatrices().translate((main_posX + 10) / 0.85, (main_posY + 15) / 0.85, 0);
-        FontRenderers.thglitch.drawString(context.getMatrices(), "THUNDERHACK", 0, 0, ThunderHackGui.getColorByTheme(2).getRGB());
+        FontRenderers.thglitch.drawString(context.getMatrices(), "jrexecdlc", 0, 0, ThunderHackGui.getColorByTheme(2).getRGB());
         context.getMatrices().translate(-(main_posX + 10) / 0.85, -(main_posY + 15) / 0.85, 0);
         context.getMatrices().scale(1, 1, 1);
         context.getMatrices().pop();
@@ -250,8 +250,6 @@ public class ThunderGui extends Screen {
         FontRenderers.mid_icons.drawString(context.getMatrices(), "v", main_posX + 54, main_posY + 197, currentMode == CurrentMode.FriendManager ? ThunderHackGui.getColorByTheme(2).getRGB() : new Color(0x8D8D8D).getRGB());
 
         if (isHoveringItem(main_posX + 20, main_posY + 195, 60, 20, mouseX, mouseY)) {
-            //   Render2DEngine.drawRound(context.getMatrices(),main_posX + 20, main_posY + 195, 60, 20, 4f, new Color(76, 56, 93, 31));
-
             Render2DEngine.addWindow(context.getMatrices(), main_posX + 20, main_posY + 195, main_posX + 20 + 60, main_posY + 195 + 20, 1);
             Render2DEngine.drawBlurredShadow(context.getMatrices(), mouseX - 20, mouseY - 20, 40, 40, 60, new Color(0xC3555A7E, true));
             Render2DEngine.popWindow();
@@ -320,7 +318,6 @@ public class ThunderGui extends Screen {
                 Render2DEngine.drawRound(context.getMatrices(), (float) Render2DEngine.interpolate(main_posX + 200, selected_plate.getPosX(), settings_animation), (float) Render2DEngine.interpolate(main_posY + 40, selected_plate.getPosY(), settings_animation), (float) Render2DEngine.interpolate(195, 90, settings_animation), (float) Render2DEngine.interpolate(main_height - 45, 30, settings_animation), 4f, ThunderHackGui.getColorByTheme(7));
         }
 
-
         if (currentMode != CurrentMode.Modules) {
             searching = false;
 
@@ -363,14 +360,8 @@ public class ThunderGui extends Screen {
 
         if (isHoveringItem(main_posX + 250, main_posY + 15, 140, 20, mouseX, mouseY)) {
             Render2DEngine.addWindow(context.getMatrices(), main_posX + 250, main_posY + 15, main_posX + 250 + 140, main_posY + 15 + 10, 1);
-            //   GL11.glPushMatrix();
             Render2DEngine.drawRound(context.getMatrices(), main_posX + 250, main_posY + 15, 140, 10, 3f, new Color(84, 63, 94, 36));
-            // Stencil.write(false);
-            // Particles.roundedRect(main_posX + 250, main_posY + 15, 140, 10, 6, new Color(0, 0, 0, 255));
-            //  Stencil.erase(true);
             Render2DEngine.drawBlurredShadow(context.getMatrices(), mouseX - 20, mouseY - 20, 40, 40, 60, new Color(0xC3555A7E, true));
-            // Stencil.dispose();
-            // GL11.glPopMatrix();
             Render2DEngine.popWindow();
         }
 
@@ -429,9 +420,6 @@ public class ThunderGui extends Screen {
                 element.render(context.getMatrices(), mouseX, mouseY, partialTicks);
                 offsetY += element.getHeight() + 3f;
             }
-        }
-        if (selected_plate != null && settings_animation < 0.99) {
-            // Render2DEngine.drawRound(stack,(float) Render2DEngine.interpolate(main_posX + 200, selected_plate.getPosX(), settings_animation), (float) Render2DEngine.interpolate(main_posY + 40, selected_plate.getPosY(), settings_animation), (float) Render2DEngine.interpolate(195, 90, settings_animation), (float) Render2DEngine.interpolate(main_height - 45, 30, settings_animation), 4f, Render2DEngine.applyOpacity(ThunderHackGui.getColorByTheme(7),  settings_animation));
         }
         Render2DEngine.popWindow();
     }
@@ -584,11 +572,11 @@ public class ThunderGui extends Screen {
                 return;
             }
             if (keyCode == GLFW.GLFW_KEY_BACKSPACE) {
-                search_string = (removeLastChar(search_string));
+                search_string = removeLastChar(search_string);
                 return;
             }
             if (keyCode >= GLFW.GLFW_KEY_A && keyCode <= GLFW.GLFW_KEY_Z || keyCode >= GLFW.GLFW_KEY_0 && keyCode <= GLFW.GLFW_KEY_9)
-                search_string = (search_string + typedChar);
+                search_string = search_string + typedChar;
         }
         if (listening_config) {
             if (config_string.equalsIgnoreCase("Save config")) {
@@ -601,7 +589,7 @@ public class ThunderGui extends Screen {
                     return;
                 }
                 case GLFW.GLFW_KEY_BACKSPACE -> {
-                    config_string = (removeLastChar(config_string));
+                    config_string = removeLastChar(config_string);
                     return;
                 }
                 case GLFW.GLFW_KEY_ENTER -> {
@@ -614,7 +602,7 @@ public class ThunderGui extends Screen {
                     return;
                 }
             }
-            config_string = (config_string + typedChar);
+            config_string = config_string + typedChar;
         }
 
         if (listening_friend) {
@@ -628,7 +616,7 @@ public class ThunderGui extends Screen {
                     return;
                 }
                 case GLFW.GLFW_KEY_BACKSPACE -> {
-                    friend_string = (removeLastChar(friend_string));
+                    friend_string = removeLastChar(friend_string);
                     return;
                 }
                 case GLFW.GLFW_KEY_ENTER -> {
@@ -641,10 +629,9 @@ public class ThunderGui extends Screen {
                     return;
                 }
             }
-            friend_string = (friend_string + typedChar);
+            friend_string = friend_string + typedChar;
         }
     }
-
 
     public boolean isHoveringItem(float x, float y, float x1, float y1, float mouseX, float mouseY) {
         return (mouseX >= x && mouseY >= y && mouseX <= x1 + x && mouseY <= y1 + y);
